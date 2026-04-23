@@ -1,0 +1,33 @@
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+  <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 min-h-[300px]"
+       (dragover)="onDragOver($event)"
+       (drop)="onDrop($event, 'todo')">
+    <h2 class="font-bold text-slate-700 mb-3 uppercase text-xs tracking-wider">Para fazer</h2>
+    
+    <app-task-card *ngFor="let task of todo()" [task]="task"></app-task-card>
+
+    <p *ngIf="todo().length === 0" class="text-sm text-slate-400 text-center mt-4">Nenhuma tarefa</p>
+  </div>
+
+  <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 min-h-[300px]"
+       (dragover)="onDragOver($event)"
+       (drop)="onDrop($event, 'doing')">
+    <h2 class="font-bold text-slate-700 mb-3 uppercase text-xs tracking-wider">Em andamento</h2>
+    
+    <app-task-card *ngFor="let task of doing()" [task]="task"></app-task-card>
+
+    <p *ngIf="doing().length === 0" class="text-sm text-slate-400 text-center mt-4">Nenhuma tarefa</p>
+  </div>
+
+  <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 min-h-[300px]"
+       (dragover)="onDragOver($event)"
+       (drop)="onDrop($event, 'done')">
+    <h2 class="font-bold text-slate-700 mb-3 uppercase text-xs tracking-wider">Concluídas</h2>
+    
+    <app-task-card *ngFor="let task of done()" [task]="task"></app-task-card>
+
+    <p *ngIf="done().length === 0" class="text-sm text-slate-400 text-center mt-4">Nenhuma tarefa</p>
+  </div>
+
+</div>

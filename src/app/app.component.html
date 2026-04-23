@@ -1,0 +1,30 @@
+<div class="max-w-6xl mx-auto p-6">
+
+  <header class="mb-6 flex justify-between items-center">
+    <div>
+      <h1 class="text-3xl font-bold text-slate-800">
+        Gerenciador de Tarefas
+      </h1>
+      <p class="text-slate-500 text-sm">
+        Organize seus estudos
+      </p>
+    </div>
+
+    <button
+      (click)="openNewTask()"
+      class="w-10 h-10 rounded-full bg-indigo-600 text-white text-xl flex items-center justify-center hover:bg-indigo-700"
+    >
+      +
+    </button>
+  </header>
+
+  <app-board></app-board>
+
+  <!-- Modal -->
+  <app-task-form
+    *ngIf="showForm()"
+    [editingTask]="editingTask()"
+    (close)="closeForm()">
+  </app-task-form>
+
+</div>

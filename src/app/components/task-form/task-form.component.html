@@ -1,0 +1,61 @@
+<div class="fixed inset-0 bg-black/40 flex items-center justify-center">
+
+  <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
+
+    <h2 class="text-lg font-semibold mb-4">
+      {{ editingTask ? 'Editar tarefa' : 'Nova tarefa' }}
+    </h2>
+
+    <form (ngSubmit)="save()" class="space-y-3">
+
+      <input 
+        [(ngModel)]="title"
+        name="title"
+        placeholder="Título"
+        class="w-full p-2 border rounded"
+        required
+      >
+
+      <input 
+        [(ngModel)]="due"
+        name="due"
+        type="date"
+        class="w-full p-2 border rounded"
+        required
+      >
+
+      <select 
+        [(ngModel)]="level"
+        name="level"
+        class="w-full p-2 border rounded"
+      >
+        <option value="low">Baixo</option>
+        <option value="medium">Médio</option>
+        <option value="high">Alto</option>
+      </select>
+
+      <textarea 
+        [(ngModel)]="desc"
+        name="desc"
+        rows="2"
+        placeholder="Descrição"
+        class="w-full p-2 border rounded"
+      ></textarea>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" (click)="cancel()" class="text-slate-500">
+          Cancelar
+        </button>
+
+        <button 
+          type="submit"
+          class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700"
+        >
+          Salvar
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
